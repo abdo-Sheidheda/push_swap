@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 09:47:37 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 10:24:58 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:22:08 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,21 +22,20 @@ void	ft_free_nodes(t_list **head)
 		free(*head);
 		*head = temp;
 	}
-	write(2,  "Error\n", 6);
-	return ;
 }
 
 void	ft_split_free(char **str)
 {
 	int	i;
 
+	if (!str)
+		return ;
 	i = 0;
 	while (str[i])
 	{
 		free(str[i]);
 		i++;
 	}
-	write(2,  "Error\n", 6);
-	return ;
+	free(str);
 }
 

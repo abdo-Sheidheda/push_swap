@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:49:12 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 10:25:37 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/25 14:33:02 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,20 +46,29 @@ void	ft_splited_pars(char **res, t_list **head)
 		j++;
 	}
 }
+void	*ft_print_error()
+{
+	write(2,  "Error\n", 6);
+	return NULL;
+}
 
-
-void	ft_parsing_num(int ac, char **av, t_list **head)
+void	*ft_parsing_num(int ac, char **av, t_list **head)
 {
 	char	**res;
 	int		i;
 
 	i = 1;
-	while (av[i])
+	while (i < ac)
 	{
 		res = ft_split(av[i]);
-		if (arg_valide(res) == -1)
-			return (ft_split_free(res));
+		if (!res || arg_valide(res) != 1)
+		{
+			ft_split_free(res);
+			ft_free_nodes(head);
+			return (ft_print_error());
+		}
 		ft_splited_pars(res, head);
 		i++;
 	}
+	return (head);
 }
