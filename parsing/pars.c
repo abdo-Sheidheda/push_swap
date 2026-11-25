@@ -1,0 +1,65 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pars.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/24 11:49:12 by abed-dyb          #+#    #+#             */
+/*   Updated: 2026/11/25 10:25:37 by abed-dyb         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "parsing.h"
+
+int	splited_len(char **res)
+{
+	int	i;
+
+	if (!res)
+		return (0);
+	i = 0;
+	while (res[i])
+		i++;
+	return (i);
+}
+
+void	ft_splited_pars(char **res, t_list **head)
+{
+	int		len;
+	long	temp;
+	t_list	*node;
+	int		j;
+	
+	j = 0;
+	len = splited_len(res);
+	while (j < len)
+	{
+		temp = ft_atoi(res[j]);
+		if (temp >= 2147483647 || temp <= -2147483648)
+			return (ft_split_free(res));
+		node = ft_newnode(temp);
+		if (is_node_valid(head, node) == 1)
+			ft_node_in_back(head, node);
+		else
+			return (ft_free_nodes(head));
+		j++;
+	}
+}
+
+
+void	ft_parsing_num(int ac, char **av, t_list **head)
+{
+	char	**res;
+	int		i;
+
+	i = 1;
+	while (av[i])
+	{
+		res = ft_split(av[i]);
+		if (arg_valide(res) == -1)
+			return (ft_split_free(res));
+		ft_splited_pars(res, head);
+		i++;
+	}
+}
