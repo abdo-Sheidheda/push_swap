@@ -6,13 +6,11 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 10:54:15 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 14:03:46 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:12:33 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
-
-#include <stdlib.h>
+#include "../push_swap.h"
 
 static int	is_space(char c)
 {

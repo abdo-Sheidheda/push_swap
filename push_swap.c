@@ -1,4 +1,4 @@
-#include "parsing/parsing.h"
+#include "push_swap.h"
 
 int main(int argc, char **argv)
 {
@@ -6,7 +6,11 @@ int main(int argc, char **argv)
 
 	head = NULL;
 	ft_parsing_num(argc, argv, &head);
-
+	if (ft_list_sorted(head) == 1)
+	{
+		ft_print_error();
+		exit(1);
+	}
 	t_list *curr = head;
 	while (curr != NULL)
 	{

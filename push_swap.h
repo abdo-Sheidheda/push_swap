@@ -1,17 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parsing.h                                          :+:      :+:    :+:   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/23 10:24:47 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 14:11:48 by abed-dyb         ###   ########.fr       */
+/*   Created: 2026/11/25 20:10:15 by abed-dyb          #+#    #+#             */
+/*   Updated: 2026/11/27 10:00:46 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PARSING_H
-# define PARSING_H
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -24,7 +25,7 @@ typedef struct parsing
     struct parsing  *next;
 } t_list;
 
-
+// parsing :
 long    ft_atoi(char *str);
 char    **ft_split(char *str);
 t_list  *ft_newnode(int content);
@@ -35,6 +36,17 @@ int		is_node_valid(t_list **lst, t_list *node);
 void	ft_free_nodes(t_list **head);
 void	ft_split_free(char **str);
 void	ft_splited_pars(char **res, t_list **head);
+int		ft_is_flags(char *arg);
+int		ft_strcmp(char *s1, char *s2);
+int		ft_wich_algo(char *str);
+int		ft_list_sorted(t_list *head);
+void	ft_print_error();
+
+// opirations :
+int		list_size(t_list **head);
+void	sa(t_list **head_A);
+void	sb(t_list **head_B);
+void	ss(t_list **head_A, t_list **head_B);
 
 
 

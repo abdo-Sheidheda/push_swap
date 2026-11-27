@@ -6,11 +6,11 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 11:49:12 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 14:33:02 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/26 22:19:16 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../push_swap.h"
 
 int	splited_len(char **res)
 {
@@ -42,14 +42,28 @@ void	ft_splited_pars(char **res, t_list **head)
 		if (is_node_valid(head, node) == 1)
 			ft_node_in_back(head, node);
 		else
-			return (ft_free_nodes(head));
+			ft_free_nodes(head);
 		j++;
 	}
 }
-void	*ft_print_error()
+void	ft_print_error()
 {
 	write(2,  "Error\n", 6);
-	return NULL;
+	exit(1);
+}
+
+void	ft_check_flags(char **argv, int *index)
+{
+	if (ft_is_flags(argv[1]) == 1)
+		(*index)++;
+	if (ft_is_flags(argv[2]) == 1)
+	{
+		if (ft_strcmp(argv[1], argv[2]) == 0)
+			ft_print_error();
+		if (ft_wich_algo(argv[1]) == ft_wich_algo(argv[2]))
+			ft_print_error();
+		(*index)++;
+	}
 }
 
 void	*ft_parsing_num(int ac, char **av, t_list **head)
@@ -58,6 +72,7 @@ void	*ft_parsing_num(int ac, char **av, t_list **head)
 	int		i;
 
 	i = 1;
+	ft_check_flags(av, &i);
 	while (i < ac)
 	{
 		res = ft_split(av[i]);
@@ -65,7 +80,7 @@ void	*ft_parsing_num(int ac, char **av, t_list **head)
 		{
 			ft_split_free(res);
 			ft_free_nodes(head);
-			return (ft_print_error());
+			ft_print_error();
 		}
 		ft_splited_pars(res, head);
 		i++;

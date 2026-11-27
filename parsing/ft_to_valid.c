@@ -6,11 +6,11 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 20:53:58 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 14:32:04 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:12:44 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../push_swap.h"
 
 int arg_valide(char **res)
 {

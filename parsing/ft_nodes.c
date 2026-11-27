@@ -6,11 +6,11 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 09:50:32 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 09:47:59 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:12:25 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../push_swap.h"
 
 t_list    *ft_newnode(int content)
 {

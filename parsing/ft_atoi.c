@@ -6,11 +6,11 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 10:26:25 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/25 10:23:31 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/25 20:12:17 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parsing.h"
+#include "../push_swap.h"
 
 long	ft_atoi(char *str)
 {
