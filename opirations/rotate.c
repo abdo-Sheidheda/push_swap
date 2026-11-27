@@ -6,60 +6,47 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:03:35 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/27 15:46:32 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/27 16:06:25 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ra(t_list **head_A)
+void	rotate_for_all(t_list **head)
 {
 	int		list_len;
 	t_list	*temp;
 	t_list 	*move;
 	t_list	*new_head;
 
-	list_len = list_size(head_A);
+	list_len = list_size(head);
 	if (list_len <= 1)
 		return ;
-	temp = (*head_A)->next;
-	move = *head_A;
+	temp = (*head)->next;
+	move = *head;
 	new_head = temp->next;
 	while (move->next != NULL)
 		move = move->next;
 	move->next = temp;
 	temp->next = NULL;
-	*head_A = new_head;
+	*head = new_head;
+}
+
+void	ra(t_list **head_A)
+{
+	rotate_for_all(head_A);
+	write (1, "ra\n", 3);
 }
 
 void	rb(t_list **head_B)
 {
-	int		list_len;
-	t_list	*temp;
-	t_list	*move;
-	t_list	*new_head;
-	list_len = list_size(head_B);
-	if (list_len <= 1)
-		return ;
-	temp = *head_B;
-	move = *head_B;
-	new_head = (*head_B)->next;
-	while (move->next != NULL)
-		move = move->next;
-	move->next = temp;
-	temp->next = NULL;
-	*head_B = new_head;
+	rotate_for_all(head_B);
+	write (1, "rb\n", 3);
 }
 
 void	rr(t_list **head_A, t_list **head_B)
 {
-	int	head_A_len;
-	int	head_B_len;
-
-	head_A_len = list_size(head_A);
-	head_B_len = list_size(head_B);
-	if (head_A_len <= 1 || head_B_len <= 1)
-		return ;
-	ra(head_A);
-	rb(head_B);
+	rotate_for_all(head_A);
+	rotate_for_all(head_B);
+	write (1, "rr\n", 3);
 }

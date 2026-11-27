@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:10:15 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/27 10:00:46 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/27 18:38:47 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,12 @@ int		list_size(t_list **head);
 void	sa(t_list **head_A);
 void	sb(t_list **head_B);
 void	ss(t_list **head_A, t_list **head_B);
-
+void	ra(t_list **head_A);
+void	rb(t_list **head_B);
+void	rr(t_list **head_A, t_list **head_B);
+void	rra(t_list **head_A);
+void	rrb(t_list **head_B);
+void	rrr(t_list **head_A, t_list **head_B);
 
 
 #endif
