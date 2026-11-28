@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 20:10:15 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/27 18:38:47 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:41:32 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ int		ft_strcmp(char *s1, char *s2);
 int		ft_wich_algo(char *str);
 int		ft_list_sorted(t_list *head);
 void	ft_print_error();
+int		list_size(t_list **head);
 
 // opirations :
 int		list_size(t_list **head);
@@ -53,6 +54,13 @@ void	rr(t_list **head_A, t_list **head_B);
 void	rra(t_list **head_A);
 void	rrb(t_list **head_B);
 void	rrr(t_list **head_A, t_list **head_B);
+void	pa(t_list **head_A, t_list **head_B);
+void	pb(t_list **head_A, t_list **head_B);
+
+// selection sort (simple algo) :
+int		find_min_num(t_list *head);
+int		find_min_position(t_list *head, int min);
+void	selectionn_sort(t_list **head_A, t_list **head_B);
 
 
 #endif

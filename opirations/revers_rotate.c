@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:07:04 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/27 17:00:01 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:22:34 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,9 @@
 
 void	revers_rotate_for_all(t_list **head)
 {
-	int		list_len;
 	t_list	*move;
-	t_list	*temp;
 
-	list_len = list_size(head);
-	if (list_len <= 1)
-		return ;
 	move = *head;
-	temp = *head;
 	while (move->next->next !=  NULL)
 		move = move->next;
 	move->next->next = *head;

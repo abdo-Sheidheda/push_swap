@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:03:35 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/27 16:06:25 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:23:08 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,10 @@
 
 void	rotate_for_all(t_list **head)
 {
-	int		list_len;
 	t_list	*temp;
 	t_list 	*move;
 	t_list	*new_head;
 
-	list_len = list_size(head);
-	if (list_len <= 1)
-		return ;
 	temp = (*head)->next;
 	move = *head;
 	new_head = temp->next;
