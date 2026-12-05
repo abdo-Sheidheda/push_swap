@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:03:35 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/28 16:23:08 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:13:42 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,34 +15,36 @@
 void	rotate_for_all(t_list **head)
 {
 	t_list	*temp;
-	t_list 	*move;
-	t_list	*new_head;
-
-	temp = (*head)->next;
-	move = *head;
-	new_head = temp->next;
-	while (move->next != NULL)
-		move = move->next;
-	move->next = temp;
-	temp->next = NULL;
-	*head = new_head;
+	
+	temp = *head;
+	while (temp->next)
+		temp = temp->next;
+	temp->next = *head;
+	*head = (*head)->next;
+	temp->next->next = NULL;
 }
 
-void	ra(t_list **head_A)
+void	ra(t_list **head_A, c_list *count)
 {
 	rotate_for_all(head_A);
 	write (1, "ra\n", 3);
+	count->ra_count++;
+	count->total++;
 }
 
-void	rb(t_list **head_B)
+void	rb(t_list **head_B, c_list *count)
 {
 	rotate_for_all(head_B);
 	write (1, "rb\n", 3);
+	count->rb_count++;
+	count->total++;
 }
 
-void	rr(t_list **head_A, t_list **head_B)
+void	rr(t_list **head_A, t_list **head_B, c_list *count)
 {
 	rotate_for_all(head_A);
 	rotate_for_all(head_B);
 	write (1, "rr\n", 3);
+	count->rr_count++;
+	count->total++;
 }

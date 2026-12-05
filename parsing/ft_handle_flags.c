@@ -6,7 +6,7 @@
 /*   By: abed-dyb <abed-dyb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 15:06:12 by abed-dyb          #+#    #+#             */
-/*   Updated: 2026/11/26 17:20:02 by abed-dyb         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:48:24 by abed-dyb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	ft_strcmp(char *s1, char *s2)
 {
 	int	i;
 	
+	if (!s1 || !s2)
+        return (1);
 	i = 0;
 	while (s1[i] && s1[i] == s2[i])
 		i++;
@@ -37,7 +39,7 @@ int	ft_is_algo(char *str)
 	return (-1);
 }
 
-int	ft_wich_algo(char *str)
+int	ft_group_algo(char *str)
 {
 	if (ft_strcmp(str, "--simple") == 0)
 		return (1);
